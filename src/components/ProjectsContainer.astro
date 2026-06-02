@@ -3,6 +3,7 @@ import { SquareArrowOutUpRight } from '@lucide/astro';
 import ImageGen from '@/assets/projects/imagegen.png'
 import Kompoze from '@/assets/projects/kompoze.png'
 import Larakit from '@/assets/projects/larakit.jpg'
+import Flowbase from '@/assets/projects/flowbase.png'
 import AutoCode from '@/assets/projects/autocode.png'
 import AstroLogo from '@/assets/projects/astro.png'
 import PhotoWorksLogo from '@/assets/projects/photoworks.png'
@@ -28,6 +29,13 @@ import Project from '@/components/Project.astro';
     />
     <hr />
     <Project
+      thumbnail={Flowbase}
+      title='Flowbase - Lightweight Project Management Tool'
+      description="Flowbase is a lightweight project management tool built with Ruby on Rails. It offers a simple and intuitive interface for managing tasks, projects."
+      demoLink='http://flowbase.dipankarjana.com/'
+      githubLink='https://github.com/iamdipankarj/flowbase'
+    />
+    <Project
       thumbnail={AutoCode}
       title='AutoCode - AI Vibe Coding App'
       description="Start by typing your idea and let AI build it for you."
@@ -47,6 +55,7 @@ import Project from '@/components/Project.astro';
       title='PhotoWorks - AI Photo Enhancer'
       description='Enhance your photos with the power of AI. Improve image quality, restore old photos, and apply artistic effects effortlessly.'
       demoLink='https://apps.apple.com/us/app/photoworks-ai-photo-magic/id6749472765'
+      githubLink='https://github.com/iamdipankarj/photoworks-mobile'
     />
     <hr />
     <Project
