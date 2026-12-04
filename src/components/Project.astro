@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 interface Props extends HTMLAttributes<'div'> {
   thumbnail: ImageMetadata;
   title: string;
-  demoLink: string;
+  demoLink?: string;
   githubLink?: string;
   description: string;
 }
@@ -20,6 +20,7 @@ const {
 } = Astro.props;
 
 const hasGithubLink = !!githubLink;
+const hasDemoLink = !!demoLink
 
 ---
 <div class="flex flex-col rounded-lg bg-white md:flex-row text-surface" {...props}>
@@ -31,15 +32,19 @@ const hasGithubLink = !!githubLink;
     <p class="mb-4 text-base">
       {description}
     </p>
-    <div class="flex space-x-4">
-    <a href={demoLink} target="_blank" class="text-sm text-surface/75 underline text-lightPurpleText">
-        View Demo
-      </a>
-      {hasGithubLink ? (
-        <a href={githubLink} target="_blank" class="text-sm text-surface/75 underline text-lightPurpleText">
-          View on Github
-        </a>
-      ) : null}
-    </div>
+    {(hasDemoLink || hasGithubLink) ? (
+      <div class="flex space-x-4">
+        {hasDemoLink ? (
+          <a href={demoLink} target="_blank" class="text-sm text-surface/75 underline text-lightPurpleText">
+            View Demo
+          </a>
+        ) : null}
+        {hasGithubLink ? (
+          <a href={githubLink} target="_blank" class="text-sm text-surface/75 underline text-lightPurpleText">
+            View on Github
+          </a>
+        ) : null}
+      </div>
+    ) : null}
   </div>
 </div>
